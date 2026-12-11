@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Memory Agent · Cloudflare Workers AI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Memory Agent</h1>
+    <p>Llama 3.3 on Workers AI · Durable Objects memory · Workflows</p>
+    <button id="new-session" type="button">New session</button>
+  </header>
+  <main>
+    <section id="chat">
+      <div id="messages" aria-live="polite"></div>
+      <form id="composer">
+        <input id="input" autocomplete="off" maxlength="4000" placeholder="Tell me about yourself, or ask anything…" />
+        <button id="mic" type="button" title="Voice input" hidden>🎤</button>
+        <button id="send" type="submit">Send</button>
+      </form>
+    </section>
+    <aside>
+      <h2>What I remember</h2>
+      <ul id="facts"><li class="empty">Nothing yet</li></ul>
+      <p class="hint">Memories are extracted in the background by a Workflow after each message.</p>
+    </aside>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

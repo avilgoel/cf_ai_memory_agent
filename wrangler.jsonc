@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cf-ai-memory-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Chat UI (static site) served from ./public; /api/* is handled by the Worker
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  // Workers AI (Llama 3.3)
+  "ai": { "binding": "AI" },
+  // One Durable Object per chat session holds conversation + long-term memory (SQLite)
+  "durable_objects": {
+    "bindings": [{ "name": "CHAT_SESSION", "class_name": "ChatSession" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChatSession"] }],
+  // Durable, retried background job that extracts memories after each turn
+  "workflows": [
+    { "name": "memory-extraction", "binding": "MEMORY_WORKFLOW", "class_name": "MemoryWorkflow" }
+  ],
+  "observability": { "enabled": true }
+}
